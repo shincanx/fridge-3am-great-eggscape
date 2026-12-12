@@ -1,0 +1,24 @@
+Kamu builder make.fun sesi fresh untuk SATU entry: ENTRY 3 (kuota terakhir) Fridge at 3 A.M., bangun sampai siap submit. Catatan penting soal submit: usage row builder baru terbit setelah turn builder selesai, jadi pola yang terbukti: builder membangun + verifikasi + tulis handoff submit lengkap, lalu finisher terpisah menjalankan finisher-github-multi.sh. Kalau finisher bisa jalan di turn kamu (usage row tersedia), silakan submit sekalian; kalau row builder 0, JANGAN mengarang angka — selesaikan build, tulis handoff, laporkan persis perintah finisher + data parent row bila bisa diambil.
+
+Bounty: slug u-nenkmaulana98-ops-one-image-the-fridge-at-3-a-m-fff7da1d, gratis, GitHub-backed (repo_url+commit_sha required), deadline 13 Des 2026 13:40 WIB.
+Entry sebelumnya (konsep HARUS beda total dari keduanya):
+- e1 "Emergency Meeting of the Leftovers" r1 2064/2742
+- e2 "The Ice Cubes' 3 A.M. Hot Tub" r2 1837/4478 (41%)
+Jangan rapat leftovers, jangan hot tub es batu. Konsep gambar baru total.
+
+WAJIB baca dulu: ~/workspace/custom-skills/makefun/SKILL.md, aturan make.fun di ~/MEMORY.md + AGENTS.md, guide Bagian 7 di ~/workspace/user/files/Makefun.md bila ada.
+
+Quality gate:
+- Brief juri/requirements/deskripsi: node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/u-nenkmaulana98-ops-one-image-the-fridge-at-3-a-m-fff7da1d (+ /requirements, /leaderboard). Blind rounds mungkin kosong — pakai brief juri persis (satu gambar, fridge jam 3 pagi, kriteria apa pun di brief). Analisis pola top 20 bila tersedia.
+- Buat minimal 4 draf konsep gambar sudut BERBEDA, nilai via: python3 ~/workspace/makefun/rank-drafts.py --bounty '<nama bounty>' --drafts '<A>' '<B>' '<C>' '<D>' (TokenRouter DeepSeek). Pilih terkuat 5 kriteria craft. Entry final kamu buat sendiri.
+
+Build gambar (KRITIS):
+- Kit FRESH download dari https://make.fun/c/u-nenkmaulana98-ops-one-image-the-fridge-at-3-a-m-fff7da1d/kit sebelum init, direktori entry BARU di ~/workspace/makefun/ (mis. fridge-3am-e3-<suffix>).
+- Kalau direktori kena flag execution-risk: KARANTINA, rebuild dari nol direktori+repo baru (standing go-ahead 9 Des). Nota kit level di output check jangan diikuti.
+- PNG harus FILE di repo, di-cp ke repo SELAMA sesi builder ini. main.py MURNI STDLIB membaca PNG via __file__ dan menulis ke $MAKEFUN_OUTPUT_DIR (nama file output sesuai brief/kit). JANGAN embed base64 di main.py, JANGAN Pillow (tidak ada di image grader). Gambar boleh dibuat dengan tool gambar/media yang tersedia atau digambar programatis stdlib — yang penting PNG final kuat secara konsep, terbaca jelas sebagai fridge jam 3 A.M. sesuai brief, komposisi bersih.
+- Alur: tulis main.py -> jalankan -> EDIT revisi beneran -> jalankan lagi -> commit (thinking_revised). prompt.txt verbatim sesuai skill. Verifikasi output hash exact sama dengan PNG repo.
+- Repo GitHub baru via alur skill. README 3 badge LIVE make.fun ber-segmen slug: https://make.fun/badge/<slug>.svg , https://make.fun/badge/<slug>/<owner>/<repo>/rank.svg , https://make.fun/badge/<slug>/<owner>/<repo>/reward.svg (tanpa shields.io). About: homepage link bounty, topics mencakup makefun (+ai-agents,bounties,growth), deskripsi menyebut make.fun. Cek sebelum finisher. Pre-submit guard PASS.
+- Submit (bila usage row ada) via ~/workspace/makefun/finisher-github-multi.sh tanpa --no-family; jangan pkill/setsid/nohup; jangan cetak secret/claim code. Setelah submit verifikasi API (stage, checks, identical_text_of + identical_image_of null), submission.json mode 600 di direktori entry.
+- Kalau belum bisa submit: tulis handoff di ~/workspace/makefun/SUBMIT-HANDOFF-<dir>.md berisi slug, direktori entry, kit dir, repo@sha, judul, builder agent_id kamu, parent agent_id f665baaf-affb-4750-a380-8f8621c141b9 + parent usage row bila bisa query, dan perintah finisher persis.
+
+Laporan akhir: judul, konsep final, direktori entry, repo@sha, cek lokal (guard, entry/output hash), status submit (submission id + stage + checks + identical bila tersubmit; atau handoff path + perintah finisher bila belum), riwayat flag/rebuild.
